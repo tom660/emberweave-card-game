@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERWEAVE — Duel of the Ashen Court</title>
+<meta name="description" content="An original offline card-duelling game. Weave Flame, Tide, Stone and Thorn in sequence to build chains and defeat the five Wardens of the Ashen Court.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fit">
+  <div id="stage">
+    <canvas id="fx" width="1280" height="720"></canvas>
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <section id="title-screen" class="screen">
+      <div class="title-glow"></div>
+      <div class="title-kicker">THE ASHEN COURT PRESENTS</div>
+      <h1 class="logo">EMBER<span>WEAVE</span></h1>
+      <p class="tagline">Weave Flame &rarr; Tide &rarr; Stone &rarr; Thorn in sequence.<br>
+      Every link in the chain makes the next card stronger.</p>
+      <div id="title-fan" aria-hidden="true"></div>
+      <div class="title-buttons">
+        <button id="btn-start" class="btn btn-primary">Begin the Duel</button>
+        <button id="btn-how" class="btn">How to Play</button>
+        <button id="btn-sound-title" class="btn btn-ghost">Sound: On</button>
+      </div>
+      <div class="ladder" id="title-ladder"></div>
+      <div class="title-foot">Mouse or keys 1&ndash;8 to play a card &middot; K kindle &middot; Enter end turn &middot; H help &middot; M mute</div>
+    </section>
+
+    <!-- ============ BATTLE SCREEN ============ -->
+    <section id="battle-screen" class="screen hidden">
+      <div class="felt"></div>
+
+      <!-- opponent bar -->
+      <header id="foe-bar">
+        <div id="foe-portrait"></div>
+        <div class="foe-meta">
+          <div class="foe-name-row">
+            <span id="foe-name">Warden</span>
+            <span id="foe-title"></span>
+            <span id="stage-pips"></span>
+          </div>
+          <div class="hpbar foe-hp"><div id="foe-hp-fill"></div><span id="foe-hp-text"></span></div>
+          <div class="status-row" id="foe-status"></div>
+        </div>
+        <div id="foe-hand" aria-label="Opponent hand"></div>
+        <div class="pile foe-pile"><div class="pile-card"></div><span id="foe-deck-count"></span><label>Deck</label></div>
+      </header>
+
+      <!-- centre table -->
+      <div id="table-centre">
+        <div id="played-zone"></div>
+        <div id="chain-meter">
+          <div id="chain-ring"></div>
+          <div id="chain-label">WEAVE</div>
+          <div id="chain-count">&times;0</div>
+          <div id="chain-next"></div>
+        </div>
+        <div id="banner" class="hidden"></div>
+        <div id="log"></div>
+      </div>
+
+      <!-- player bar -->
+      <footer id="player-bar">
+        <div class="player-meta">
+          <div class="player-name-row"><span class="you">YOU</span><span id="score-label"></span></div>
+          <div class="hpbar player-hp"><div id="player-hp-fill"></div><span id="player-hp-text"></span></div>
+          <div class="status-row" id="player-status"></div>
+          <div id="ember-row" aria-label="Ember"></div>
+        </div>
+        <div id="hand"></div>
+        <div class="player-actions">
+          <div class="pile-row">
+            <div class="pile"><div class="pile-card"></div><span id="player-deck-count"></span><label>Deck</label></div>
+            <div class="pile"><div class="pile-card discard"></div><span id="player-discard-count"></span><label>Spent</label></div>
+          </div>
+          <button id="btn-kindle" class="btn btn-small" title="Discard a card to gain 1 ember (once per turn)">Kindle (K)</button>
+          <button id="btn-end" class="btn btn-primary">End Turn</button>
+          <div class="mini-row">
+            <button id="btn-help" class="btn btn-ghost btn-small">Help</button>
+            <button id="btn-sound" class="btn btn-ghost btn-small">Sound</button>
+            <button id="btn-quit" class="btn btn-ghost btn-small">Restart</button>
+          </div>
+        </div>
+      </footer>
+      <div id="hint-bar"></div>
+      <div id="floaters"></div>
+    </section>
+
+    <!-- ============ OVERLAYS ============ -->
+    <div id="overlay" class="hidden">
+      <div id="overlay-card"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
